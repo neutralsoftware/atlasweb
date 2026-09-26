@@ -8,13 +8,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: "weekly",
             priority: 1,
         },
-        ...["/about", "/overview", "/download", "/releases/vela1"].map(
-            (route) => ({
-                url: `https://atlasengine.org${route}`,
-                changeFrequency: "monthly" as const,
-                priority: 0.8,
-            }),
-        ),
+        ...[
+            "/about",
+            "/overview",
+            "/download",
+            "/releases/vela1",
+            "/releases/lyra2",
+        ].map((route) => ({
+            url: `https://atlasengine.org${route}`,
+            changeFrequency: "monthly" as const,
+            priority: 0.8,
+        })),
         {
             url: "https://atlasengine.org/news",
             changeFrequency: "weekly",

@@ -1,10 +1,12 @@
 "use client";
 
+import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import Logo from "@/components/ui/Logo";
 import { createProgram, createShader } from "@/components/webgl";
 import { useEffect, useRef, useState } from "react";
 import { finished } from "stream";
+import Lyra2Contents from "./Lyra2Contents";
 
 const vertexSource = `#version 300 es
 
@@ -414,13 +416,11 @@ export default function Lyra2Page() {
         const buffer = gl.createBuffer();
 
         gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-
         gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
 
         const positionLocation = gl.getAttribLocation(program, "position");
 
         gl.enableVertexAttribArray(positionLocation);
-
         gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
 
         const uTime = gl.getUniformLocation(program, "uTime");
@@ -453,13 +453,9 @@ export default function Lyra2Page() {
             const time = (now - startTime) / 1000;
 
             gl!.clear(gl!.COLOR_BUFFER_BIT);
-
             gl!.useProgram(program);
-
             gl!.uniform1f(uTime, time);
-
             gl!.uniform2f(uResolution, canvas!.width, canvas!.height);
-
             gl!.drawArrays(gl!.TRIANGLES, 0, 6);
 
             frame = requestAnimationFrame(render);
@@ -475,9 +471,7 @@ export default function Lyra2Page() {
             }
 
             gl.deleteProgram(program);
-
             gl.deleteShader(vertexShader);
-
             gl.deleteShader(fragmentShader);
         };
     }, []);
@@ -654,29 +648,29 @@ export default function Lyra2Page() {
                     <h1
                         aria-label="A World of Color"
                         className={`
-        text-center
-        font-sans
+                            text-center
+                            font-sans
 
-        text-[clamp(3.7rem,10vw,10rem)]
-        font-semibold
+                            text-[clamp(3.7rem,10vw,10rem)]
+                            font-semibold
 
-        leading-[0.88]
-        tracking-[-0.07em]
+                            leading-[0.88]
+                            tracking-[-0.07em]
 
-        transition-colors
-        duration-[1100ms]
-        ease-out
+                            transition-colors
+                            duration-[1100ms]
+                            ease-out
 
-        ${backgroundRevealed ? "text-foreground" : "text-white"}
+                            ${backgroundRevealed ? "text-foreground" : "text-white"}
 
-        opacity-0
-        [filter:blur(22px)]
-        translate-y-6
-        scale-[0.975]
-        [clip-path:inset(0_50%_0_50%)]
+                            opacity-0
+                            [filter:blur(22px)]
+                            translate-y-6
+                            scale-[0.975]
+                            [clip-path:inset(0_50%_0_50%)]
 
-        animate-[lyra-title-reveal_1.65s_cubic-bezier(0.16,1,0.3,1)_1.45s_forwards]
-    `}
+                            animate-[lyra-title-reveal_1.65s_cubic-bezier(0.16,1,0.3,1)_1.45s_forwards]
+                        `}
                     >
                         <div className="mb-7 flex justify-center">
                             <Logo className="h-16 w-16" />
@@ -690,17 +684,17 @@ export default function Lyra2Page() {
 
                         <span
                             className={`
-            inline-block
+                               inline-block
 
-            bg-[linear-gradient(96deg,#9b6cff_0%,#527dff_18%,#2fd4ff_35%,#56f4b0_49%,#f5dd57_64%,#ff8b55_80%,#ff5aa8_100%)]
+                               bg-[linear-gradient(96deg,#9b6cff_0%,#527dff_18%,#2fd4ff_35%,#56f4b0_49%,#f5dd57_64%,#ff8b55_80%,#ff5aa8_100%)]
 
-            bg-[length:180%_100%]
+                               bg-[length:180%_100%]
 
-            bg-clip-text
-            text-transparent
+                               bg-clip-text
+                               text-transparent
 
-            animate-[lyra-spectrum_7s_ease-in-out_infinite_alternate]
-        `}
+                               animate-[lyra-spectrum_7s_ease-in-out_infinite_alternate]
+                            `}
                         >
                             of Color
                         </span>
@@ -710,14 +704,16 @@ export default function Lyra2Page() {
 
             <div
                 className={`
-        transition-all
-        duration-[1000ms]
-        ease-out
+                   transition-all
+                   duration-[1000ms]
+                   ease-out
 
-        ${ambientRevealed ? "opacity-100" : "opacity-0"}
-    `}
+                   ${ambientRevealed ? "opacity-100" : "opacity-0"}
+                `}
             >
                 <Navbar />
+                <Lyra2Contents></Lyra2Contents>
+                <Footer></Footer>
             </div>
 
             <style jsx global>{`

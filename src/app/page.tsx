@@ -61,6 +61,7 @@ import {
     featureTitle,
     sectionHead,
 } from "@/components/ui/styles";
+import Link from "next/link";
 
 export default function Home() {
     return (
@@ -78,8 +79,8 @@ export default function Home() {
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,#122b465c,#17334e22_52%,#0b202632)]" />
                 <div className="relative flex flex-col items-center px-6 pt-[155px] text-center min-[1600px]:pt-[140px] max-[760px]:pt-[145px]">
                     <InformationCard
-                        contents="Atlas Beta 1 Vela is here."
-                        status="info"
+                        contents="Welcome Atlas Beta 2 Lyra."
+                        status="error"
                         href="/releases/vela1"
                     />
                     <h1 className="my-6 text-[clamp(48px,5.3vw,82px)] font-[550] leading-[1.07] tracking-[-0.055em] max-[760px]:text-[clamp(40px,8.5vw,62px)]">
@@ -98,6 +99,12 @@ export default function Home() {
                     >
                         Download for macOS <AppleLight className="h-4 w-4" />
                     </a>
+                    <Link
+                        className={`${button} border mt-5 border-[#ffffff66] bg-[#ffffff0c] backdrop-blur-[10px] hover:bg-[#ffffff20]`}
+                        href="/releases/lyra2"
+                    >
+                        Discover the latest release <ArrowRight size={16} />
+                    </Link>
                 </div>
                 <a
                     href="#overview"

@@ -1,0 +1,47 @@
+.spectrumText {
+    color: #477f71;
+    background: linear-gradient(105deg, #7b719e, #5d8cab 22%, #438e80 43%, #93964e 65%, #b67f62 82%, #a16d86);
+    background-size: 160% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: spectrum 9s ease-in-out infinite alternate;
+}
+.prismFan { filter: drop-shadow(0 0 15px #a2e8cf33); }
+.materialSphere {
+    position: relative;
+    z-index: 1;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    box-shadow: inset -25px -25px 45px #20342c60, inset 5px 5px 25px #ffffff75, 0 42px 45px -25px #28463760;
+    animation: float 7s ease-in-out infinite;
+}
+.materialSphere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at 35% 22%, #ffffffa0, transparent 37%);
+}
+.orbit {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border: 1px solid #51736225;
+    border-radius: 50%;
+    transform: rotateX(62deg) rotate(-25deg);
+}
+.endHalo {
+    position: absolute;
+    inset: 0;
+    opacity: .6;
+    background: radial-gradient(ellipse at 20% 100%, #b7c8dd70, transparent 50%), radial-gradient(ellipse at 80% 90%, #e9cdb770, transparent 50%);
+}
+@keyframes spectrum { to { background-position: 100% 50%; } }
+@keyframes float { 50% { transform: translateY(-12px) rotate(5deg); } }
+@media (max-width: 760px) {
+    .materialSphere { width: 200px; height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .spectrumText, .materialSphere { animation: none; }
+}

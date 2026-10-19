@@ -9,12 +9,12 @@ import { container } from "@/components/ui/styles";
 export const metadata: Metadata = {
     title: "Download",
     description:
-        "Get Atlas Engine for macOS or explore the source and available releases on GitHub.",
+        "Download Atlas Engine for macOS, Windows, and Linux. Choose the latest release or preview the latest prerelease.",
     alternates: { canonical: "/download" },
     openGraph: {
         title: "Download Atlas Engine",
         description:
-            "Get Atlas Engine for macOS or explore the source and available releases on GitHub.",
+            "Download Atlas Engine for macOS, Windows, and Linux. Choose the latest release or preview the latest prerelease.",
         url: "/download",
         siteName: "Atlas Engine",
         type: "website",
@@ -37,14 +37,16 @@ export default function Download() {
 
                     <p className="page-lede my-8">
                         Get the Atlas editor and runtime. Download the latest
-                        release for your platform.
+                        release or prerelease for macOS, Windows, or Linux.
                     </p>
 
                     <DownloadPanel />
 
                     <p className="mt-6 text-sm leading-7 text-[#72776f]">
                         For macOS, open the DMG and drag Atlas into
-                        Applications. Check the release notes for supported
+                        Applications. For Windows and Linux, download the package
+                        for your architecture and extract ZIP archives before running
+                        Atlas. Check the release notes for supported
                         hardware and known issues.
                     </p>
 

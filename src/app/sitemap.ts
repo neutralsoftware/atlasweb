@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             "/overview",
             "/download",
             "/releases/vela1",
+            "/releases/pictor3",
             "/releases/lyra2",
         ].map((route) => ({
             url: `https://atlasengine.org${route}`,

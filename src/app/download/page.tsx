@@ -18,7 +18,7 @@ export const metadata: Metadata = {
         url: "/download",
         siteName: "Atlas Engine",
         type: "website",
-        images: ["/images/editorPreview.png"],
+        images: ["/images/pictor/editorExample.png"],
     },
 };
 
@@ -53,9 +53,9 @@ export default function Download() {
                     <div className="mt-5 flex gap-6">
                         <a
                             className="text-sm text-[#2e8b7f] underline underline-offset-4"
-                            href="/learn"
+                            href="https://docs.atlasengine.org/beta3"
                         >
-                            Read the documentation
+                            Read the Pictor documentation
                         </a>
 
                         <a
@@ -71,11 +71,11 @@ export default function Download() {
                 </div>
 
                 <Image
-                    src="/images/editorPreview.png"
-                    width={1863}
-                    height={1068}
+                    src="/images/pictor/editorExample.png"
+                    width={3726}
+                    height={2136}
                     alt="Atlas editor ready to create a project"
-                    sizes="(max-width: 900px) 100vw, 600px"
+                    unoptimized
                     priority
                     className="rounded-xl"
                 />
